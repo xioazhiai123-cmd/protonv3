@@ -1,0 +1,42 @@
+# Proton board Kconfig additions
+config BOARD_TYPE_PROTON
+    bool "Proton Companion Robot (ESP32-S3 DevKitC-1)"
+    depends on IDF_TARGET_ESP32S3
+
+config PROTON_LDR_THRESHOLD
+    int "Proton LDR darkness threshold"
+    default 1000
+    range 0 4095
+    help
+        ADC raw threshold to detect darkness. Requires calibration.
+
+config PROTON_LDR_HYSTERESIS
+    int "Proton LDR hysteresis"
+    default 50
+    range 0 1024
+    help
+        Hysteresis for LDR darkness detection.
+
+config PROTON_BATTERY_DIV_R1
+    int "Battery divider R1 (kOhm)"
+    default 100
+    help
+        Top resistor in kOhm (placeholder, configure per hardware)
+
+config PROTON_BATTERY_DIV_R2
+    int "Battery divider R2 (kOhm)"
+    default 100
+    help
+        Bottom resistor in kOhm (placeholder, configure per hardware)
+
+config PROTON_BATTERY_FULL_VOLTAGE
+    int "Battery full voltage (mV)"
+    default 4200
+    help
+        Battery voltage corresponding to 100%.
+
+config PROTON_BATTERY_EMPTY_VOLTAGE
+    int "Battery empty voltage (mV)"
+    default 3300
+    help
+        Battery voltage corresponding to 0%.
